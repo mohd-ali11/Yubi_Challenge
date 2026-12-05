@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools==75.6.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apms"
+version = "1.0.0"
+description = "Autonomous multi-agent portfolio management with provable compliance invariants"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+# Zero third-party runtime dependencies: the build cannot drift. Python stdlib only.
+dependencies = []
+
+[project.optional-dependencies]
+# Optional; the suite runs under stdlib `unittest` without it.
+dev = ["pytest==8.3.4"]
+
+[project.scripts]
+apms = "apms.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
